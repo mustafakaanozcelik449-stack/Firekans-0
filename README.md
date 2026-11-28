@@ -1,3 +1,5 @@
+NOT:BU WEP TEKNOLOJİSİYLE YAPILMIŞ BİR İLK DENEME SÜRÜMÜ BİR OYUNDUR ASIL GERCEK OYUN MOTORUYLA YAPILMIŞ BİR OYUN DEĞİLDİR BU YÜZDEN BAZI AKSİLİKLER VARDIR AMA BİR KAÇ GÜN SONRA ASIL OYUN SİZLERLE
+
 # Frekans-0: Yankı
 
 **Frekans-0: Yankı**, karanlık bir yeraltı araştırma tesisinde geçen, hem **Tek Oyunculu (Çevrimdışı)** hem de **Eşli (Co-op)** oynanabilen birinci şahıs 3B hayatta kalma-korku Android oyunudur.
