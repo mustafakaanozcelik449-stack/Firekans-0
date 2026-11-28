@@ -4,6 +4,9 @@ on:
   push:
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   build-apk:
     runs-on: ubuntu-latest
@@ -53,9 +56,30 @@ jobs:
       - name: Build Debug APK
         run: gradle :app:assembleDebug --no-daemon --no-configuration-cache --stacktrace
 
+      - name: Rename APK for direct download
+        run: cp app/build/outputs/apk/debug/app-debug.apk Frekans0-Yanki.apk
+
       - name: Upload APK Artifact
         uses: actions/upload-artifact@v4
         with:
           name: Frekans0-Yanki-APK
-          path: app/build/outputs/apk/debug/app-debug.apk
+          path: Frekans0-Yanki.apk
           if-no-files-found: error
+
+      - name: Publish Direct APK Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          TAG="latest"
+          TITLE="Frekans-0: Yankı (Son Sürüm #${{ github.run_number }})"
+          NOTES="Doğrudan telefonuna indirip kurabileceğin son APK dosyası (Derleme #${{ github.run_number }}). İndirdikten sonra Frekans0-Yanki.apk dosyasına dokunarak kurabilirsin."
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" Frekans0-Yanki.apk --clobber
+            gh release edit "$TAG" --title "$TITLE" --notes "$NOTES" --latest
+          else
+            gh release create "$TAG" Frekans0-Yanki.apk \
+              --target "${{ github.sha }}" \
+              --title "$TITLE" \
+              --notes "$NOTES" \
+              --latest
+          fi
